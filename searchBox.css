@@ -1,0 +1,25 @@
+/* Search suggestions as cards (cold/dark) */
+.card-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 260px;
+    overflow: auto;
+    margin-top: 10px;
+}
+
+.suggestion-card {
+    background: linear-gradient(180deg, rgba(12, 30, 45, .8), rgba(7, 24, 34, .8));
+    border: 1px solid #11344a;
+    border-radius: 12px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: .2s;
+    color: #d0eaff;
+}
+
+.suggestion-card:hover {
+    border-color: #1b7ea1;
+    box-shadow: 0 0 10px rgba(0, 229, 255, .25);
+    transform: translateY(-1px);
+}

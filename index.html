@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng Thí Nghiệm Ảo</title>
+
+  <!-- Fonts + Icons + W3 -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="searchBox.css" />
+</head>
+
+<body>
+  <!-- Nav / Toolbar -->
+  <div class="navbar">
+    <div class="left">
+      <i class="fa fa-flask"></i>
+      <span class="brand">Phòng Thí Nghiệm Ảo</span>
+    </div>
+    <div class="right">
+      <button class="icon-btn" title="Tìm chất" onclick="toggleById('modalSearchBox')">
+        <i class="fa fa-search"></i>
+      </button>
+      <button class="icon-btn" title="Số liệu" onclick="toggleById('modalStatistical')">
+        <i class="fa fa-sliders"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Layout -->
+  <div class="layout">
+    <!-- Left column -->
+    <div class="col">
+      <!-- Search modal -->
+      <div id="modalSearchBox" class="modalSearchBox card" style="display:none;">
+        <h2 class="card-title">Tìm chất hóa học</h2>
+        <input type="text" id="searchBox" placeholder="Nhập tên chất..." autocomplete="off" />
+        <div id="suggestionCards" class="card-container"></div>
+        <div id="ntInfoCard" class="card" style="display:none;"></div>
+      </div>
+
+      <!-- Statistical modal -->
+      <div id="modalStatistical" class="modalSearchBox card" style="display:none;">
+        <h2 class="card-title">Số liệu mô phỏng</h2>
+        <div class="grid2">
+          <input type="number" id="Statistical-t0" placeholder="Nhiệt độ ban đầu (°C)" step="any">
+          <input type="number" id="Statistical-t1" placeholder="Nhiệt độ sau (°C)" step="any">
+          <input type="number" id="Statistical-m" placeholder="Khối lượng (g)" step="any" value="100">
+          <input type="number" id="Statistical-qps" placeholder="Nhiệt cấp/giây Qps (J/s)" step="any">
+        </div>
+        <button class="btn-confirm" id="btnRun">Xác nhận</button>
+      </div>
+    </div>
+
+    <!-- Middle column -->
+    <div class="col mid">
+      <div id="Bang" class="card placeholder">
+        <div class="placeholder-text">
+          <i class="fa-regular fa-circle-play"></i>
+          <p>Bấm <strong>Tìm chất</strong> để chọn, sau đó nhập số liệu và nhấn <strong>Xác nhận</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column -->
+    <div class="col">
+      <!-- Selected material crystal ball -->
+      <div id="selectedCard" class="card" style="display:none;">
+        <div class="crystal-wrap">
+          <div class="crystal-ball">
+            <canvas id="phaseCanvas" width="300" height="300"></canvas>
+            <div class="crystal-overlay">
+              <div id="crystalName" class="crystal-name">—</div>
+              <div id="crystalPhase" class="crystal-phase">—</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-list" id="selectedInfo"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    function toggleById(id) {
+      const el = document.getElementById(id);
+      el.style.display = (el.style.display === 'none' || el.style.display === '') ? 'block' : 'none';
+    }
+  </script>
+  <script src="searchBox.js"></script>
+  <script src="exp.js"></script>
+</body>
+
+</html>
